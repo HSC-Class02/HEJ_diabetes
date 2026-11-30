@@ -66,7 +66,7 @@ footer{max-width:1180px;margin:auto;padding:0 22px 34px;color:var(--muted);font-
   <h1>대한민국 당뇨병 통계 대시보드</h1>
   <p class="subtitle">당뇨병 유병률의 연도별 변화와 연령·성별 차이를 데이터로 살펴봅니다. 저장소에 등록된 통계 CSV 파일을 읽어 그래프와 표를 구성합니다.</p>
   <nav aria-label="페이지 내 메뉴">
-   <a href="#overview">핵심 지표</a><a href="#trend">연도별 추이</a><a href="#age">연령·성별 비교</a><a href="#insight">주요 해석</a><a href="#data">통계 자료</a>
+   <a href="#overview">핵심 지표</a><a href="#trend">연도별 추이</a><a href="#age">연령·성별 비교</a><a href="#country">국가별 비교</a><a href="#insight">주요 해석</a><a href="#data">통계 자료</a>
   </nav>
  </div>
 </header>
@@ -100,6 +100,19 @@ footer{max-width:1180px;margin:auto;padding:0 22px 34px;color:var(--muted);font-
   </div>
  </section>
 
+ <section class="section" id="country">
+  <div class="section-head"><h2>국가별 당뇨병 유병률 비교</h2><span class="section-note">2024년 · 성인 20~79세 · 연령표준화 · 단위: %</span></div>
+  <div class="panel">
+   <p class="chart-title">국가별 유병률</p><p class="chart-sub">국가 간 연령구조 차이를 보정한 국제 비교 지표입니다. 막대는 높은 유병률 순으로 표시됩니다.</p>
+   <svg id="countryChart" class="chart" viewBox="0 0 900 440" role="img" aria-label="2024년 국가별 당뇨병 연령표준화 유병률 비교 그래프"></svg>
+   <div class="status" id="countryStatus">국가별 통계 파일을 불러오는 중입니다.</div>
+  </div>
+  <div class="panel table-wrap" style="margin-top:14px">
+   <table><thead><tr><th>국가·지역</th><th>유병률</th><th>기준 연령</th><th>지표</th></tr></thead><tbody id="countryTable"></tbody></table>
+  </div>
+  <div class="note">국가별 수치는 국제당뇨병연맹(IDF) Diabetes Atlas 2025의 2024년 추정치입니다. 진단된 당뇨병과 미진단 당뇨병을 포함하며, 20~79세 성인을 대상으로 연령표준화한 값입니다. 국내 국민건강영양조사(만 19세 이상) 수치와 직접 같은 기준으로 비교하면 안 됩니다.</div>
+ </section>
+
  <section class="section" id="insight">
   <div class="section-head"><h2>주요 통계 해석</h2><span class="section-note">2024년 자료 기준</span></div>
   <div class="insights">
@@ -126,8 +139,8 @@ footer{max-width:1180px;margin:auto;padding:0 22px 34px;color:var(--muted);font-
   <div class="section-head" style="margin-top:24px"><h2>자료 기준 및 출처</h2></div>
   <div class="panel source">
    <p><strong>당뇨병 유병률 정의</strong><br>공복혈당 126mg/dL 이상이거나, 의사에게 당뇨병 진단을 받았거나, 혈당강하제 복용 또는 인슐린 주사를 사용하거나, 당화혈색소(HbA1c) 6.5% 이상인 분율입니다.</p>
-   <p><strong>원자료</strong><br><a href="data/diabetes_prevalence_trend.csv">연도별 유병률 CSV</a> · <a href="data/diabetes_prevalence_by_age_2024.csv">2024년 연령별 유병률 CSV</a></p>
-   <p><strong>공식 출처</strong><br><a href="https://www.kdca.go.kr/bbs/capital/153/224584/download.do" target="_blank" rel="noopener">질병관리청, 2024 국민건강영양조사 결과</a><br><a href="https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMjE1NDY2JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener">질병관리청, 당뇨병 예방·관리 안내</a></p>
+   <p><strong>원자료</strong><br><a href="data/diabetes_prevalence_trend.csv">연도별 유병률 CSV</a> · <a href="data/diabetes_prevalence_by_age_2024.csv">2024년 연령별 유병률 CSV</a> · <a href="data/diabetes_prevalence_by_country_2024.csv">2024년 국가별 유병률 CSV</a></p>
+   <p><strong>국제 비교 출처</strong><br><a href="https://diabetesatlas.org/data-by-indicator/diabetes-estimates-20-79-y/age-adjusted-comparative-prevalence-of-diabetes/" target="_blank" rel="noopener">국제당뇨병연맹(IDF), 2024년 국가별 연령표준화 유병률</a> · <a href="https://diabetesatlas.org/data-by-location/country/republic-of-korea/" target="_blank" rel="noopener">대한민국 국가 보고서</a></p><p><strong>국내 공식 출처</strong><br><a href="https://www.kdca.go.kr/bbs/capital/153/224584/download.do" target="_blank" rel="noopener">질병관리청, 2024 국민건강영양조사 결과</a><br><a href="https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMjE1NDY2JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener">질병관리청, 당뇨병 예방·관리 안내</a></p>
    <p>본 대시보드는 저장소에 포함된 공개 통계자료를 시각화한 학습·분석용 자료이며, 개인의 진단이나 치료를 위한 자료가 아닙니다.</p>
   </div>
  </section>
@@ -155,13 +168,23 @@ function renderAge(data){
  rows.forEach((d,i)=>{const center=L+groupW*(i+.5);svg.appendChild(svgEl('text',{x:center,y:H-28,'text-anchor':'middle','font-size':12,fill:'#5f7085'},d.age_group));['overall','male','female'].forEach((key,j)=>{const value=num(d[key]);const h=value/max*plotH;const x=center-(1.5*barW+gap)+j*(barW+gap);const y=T+plotH-h;svg.appendChild(svgEl('rect',{x:x,y:y,width:barW,height:h,rx:4,fill:colors[key]}));svg.appendChild(svgEl('text',{x:x+barW/2,y:y-7,'text-anchor':'middle','font-size':10,fill:'#52647a'},value.toFixed(1)));});});
 }
 function renderTable(data){document.getElementById('ageTable').innerHTML=data.map(d=>'<tr><td>'+d.age_group+'</td><td>'+num(d.overall).toFixed(1)+'</td><td>'+num(d.male).toFixed(1)+'</td><td>'+num(d.female).toFixed(1)+'</td></tr>').join('');}
+function renderCountry(data){
+ const svg=document.getElementById('countryChart');svg.innerHTML='';
+ const rows=data.slice().sort((a,b)=>num(b.prevalence_2024)-num(a.prevalence_2024));
+ const W=900,H=Math.max(440,rows.length*35+35),L=125,R=70,T=18,rowH=34,max=35;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ [0,10,20,30].forEach(v=>{const x=L+(v/max)*(W-L-R);svg.appendChild(svgEl('line',{x1:x,y1:T,x2:x,y2:H-18,stroke:'#e8edf3','stroke-width':1}));svg.appendChild(svgEl('text',{x:x,y:H-3,'text-anchor':'middle','font-size':11,fill:'#718096'},v+'%'));});
+ rows.forEach((d,i)=>{const y=T+i*rowH+5,v=num(d.prevalence_2024),w=(v/max)*(W-L-R);svg.appendChild(svgEl('text',{x:L-12,y:y+17,'text-anchor':'end','font-size':12,fill:'#52647a'},d.country));svg.appendChild(svgEl('rect',{x:L,y:y,width:w,height:19,rx:4,fill:d.country==='대한민국'?'#1b9a91':'#3478bd'}));svg.appendChild(svgEl('text',{x:L+w+8,y:y+15,'font-size':11,fill:'#52647a'},v.toFixed(1)+'%'));});
+ document.getElementById('countryTable').innerHTML=rows.map(d=>'<tr><td>'+d.country+'</td><td>'+num(d.prevalence_2024).toFixed(1)+'%</td><td>'+d.age_group+'</td><td>'+d.indicator+'</td></tr>').join('');
+}
 function updateKpis(data){const d=data.find(x=>Number(x.year)===2024)||data[data.length-1];document.getElementById('kpiOverall').textContent=num(d.overall).toFixed(1)+'%';document.getElementById('kpiMale').textContent=num(d.male).toFixed(1)+'%';document.getElementById('kpiFemale').textContent=num(d.female).toFixed(1)+'%';document.getElementById('kpiGap').textContent=(num(d.male)-num(d.female)).toFixed(1)+'%p';}
 async function loadData(){
- let trend=fallbackTrend,age=fallbackAge;let loaded=0;
+ let trend=fallbackTrend,age=fallbackAge,country=[];let loaded=0;
  try{const r=await fetch('data/diabetes_prevalence_trend.csv');if(r.ok){trend=parseCSV(await r.text());loaded++;}}catch(e){}
  try{const r=await fetch('data/diabetes_prevalence_by_age_2024.csv');if(r.ok){age=parseCSV(await r.text());loaded++;}}catch(e){}
- updateKpis(trend);renderTrend(trend);renderAge(age);renderTable(age);
- document.getElementById('trendStatus').textContent=loaded===2?'저장소의 CSV 원자료 2개를 불러와 시각화했습니다.':'저장소 원자료를 불러오지 못해 화면 내 기본 통계값으로 표시했습니다.';
+ try{const r=await fetch('data/diabetes_prevalence_by_country_2024.csv');if(r.ok){country=parseCSV(await r.text());loaded++;}}catch(e){}
+ updateKpis(trend);renderTrend(trend);renderAge(age);renderTable(age);if(country.length){renderCountry(country);document.getElementById('countryStatus').textContent='국제당뇨병연맹(IDF) 2024년 국가별 추정 자료를 불러왔습니다.';}
+ document.getElementById('trendStatus').textContent=loaded===3?'국내 연도별·연령별 자료와 국제 국가별 CSV 원자료를 모두 불러왔습니다.':'일부 원자료를 불러오지 못했습니다. 기본 통계값 또는 표시 가능한 자료를 확인해 주세요.';
 }
 loadData();
 </script>
