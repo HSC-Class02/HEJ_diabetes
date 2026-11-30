@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대한민국 당뇨병 유병률 대시보드</title>
+<style>
+:root{--navy:#173b66;--blue:#3978bd;--sky:#8db8e8;--ink:#243247;--muted:#66758a;--line:#e5ebf2;--bg:#f4f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(120deg,#15375f,#2d6da9);color:white;padding:42px max(22px,calc((100% - 1120px)/2))}
+header p{opacity:.85;margin:8px 0 0}main{max-width:1120px;margin:26px auto;padding:0 18px 44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #18395b0a}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:34px;color:var(--navy);margin-top:6px}.metric span{font-size:13px;color:var(--muted)}
+.charts{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}.card h2{font-size:18px;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+svg{width:100%;height:auto;overflow:visible}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.age-row{display:grid;grid-template-columns:72px 1fr 48px;gap:10px;align-items:center;margin:15px 0;font-size:13px}.track{height:12px;border-radius:20px;background:#edf2f7;overflow:hidden}.bar{height:100%;border-radius:20px;background:var(--blue)}.age-row b{text-align:right}
+.note{margin-top:16px;font-size:13px;line-height:1.7;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:13px;color:var(--muted)}a{color:#2768a6}
+@media(max-width:760px){.grid,.charts{grid-template-columns:1fr}.metric strong{font-size:29px}}
+</style>
+</head>
+<body>
+<header><h1>대한민국 당뇨병 유병률</h1><p>질병관리청 국민건강영양조사 · 2024년 결과 및 최근 11년 추이</p></header>
+<main>
+<section class="grid">
+<div class="card metric"><small>전체 유병률 · 만 19세 이상</small><strong>10.6%</strong><span>2023년 9.4%에서 1.2%p 증가</span></div>
+<div class="card metric"><small>남자 · 만 19세 이상</small><strong>13.3%</strong><span>2023년 대비 1.3%p 증가</span></div>
+<div class="card metric"><small>여자 · 만 19세 이상</small><strong>7.8%</strong><span>2023년 대비 0.9%p 증가</span></div>
+</section>
+<section class="charts">
+<div class="card"><h2>연도별 유병률 추이</h2><p class="sub">2014~2024년 · 만 19세 이상 · 단위 %</p><svg id="trend" viewBox="0 0 680 300" role="img" aria-label="2014년부터 2024년까지 당뇨병 유병률 추이 선 그래프"></svg><div class="legend"><span><i class="dot" style="background:#173b66"></i>전체</span><span><i class="dot" style="background:#3978bd"></i>남자</span><span><i class="dot" style="background:#8db8e8"></i>여자</span></div></div>
+<div class="card"><h2>2024년 연령별 유병률</h2><p class="sub">전체 · 만 19세 이상 · 단위 %</p><div id="ages"></div><p class="note">연령이 높아질수록 유병률이 증가했으며, 70세 이상에서 31.2%로 가장 높게 나타났습니다.</p></div>
+</section>
+<section class="card" style="margin-top:16px"><h2>2024년 성별·연령별 유병률</h2><p class="sub">단위 % · 질병관리청 발표 자료</p><div id="sexage"></div></section>
+<section class="card note">
+<b>통계 해석 시 참고</b><br>
+당뇨병 유병률은 공복혈당 126mg/dL 이상, 의사진단, 혈당강하제 복용 또는 인슐린 사용, 당화혈색소 6.5% 이상 중 하나 이상에 해당하는 분율입니다. 2014~2024년 추이 비교는 2022년 임상검사 분석기관 변경에 유의해야 합니다.
+<footer>자료: 질병관리청, 「2024 국민건강영양조사 결과(만성질환_당뇨병)」 및 2024년 연령별·성별 당뇨병 유병률 보도자료.<br><a href="https://www.kdca.go.kr/bbs/capital/153/224584/download.do" target="_blank" rel="noopener">질병관리청 통계자료 원문</a> · <a href="https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMjE1NDY2JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener">연령별·성별 통계 보도자료</a></footer>
+</section>
+</main>
+<script>
+const years=['2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const series=[{name:'전체',color:'#173b66',v:[9.3,8.0,9.7,9.1,9.2,9.5,10.7,10.3,9.1,9.4,10.6]},{name:'남자',color:'#3978bd',v:[11.2,9.1,11.1,10.9,11.2,11.1,13.0,12.8,11.2,12.0,13.3]},{name:'여자',color:'#8db8e8',v:[7.5,7.0,8.3,7.3,7.1,8.0,8.2,7.8,6.9,6.9,7.8]}];
+const svg=document.getElementById('trend'),NS='http://www.w3.org/2000/svg',W=680,H=300,L=42,R=12,T=18,B=38;
+function el(tag,attrs,parent=svg){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));parent.appendChild(n);return n}
+[0,5,10,15].forEach(v=>{const y=H-B-(v/16)*(H-T-B);el('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#e5ebf2'});const t=el('text',{x:L-9,y:y+4,'text-anchor':'end',fill:'#66758a','font-size':11});t.textContent=v+'%'});
+years.forEach((yr,i)=>{const x=L+i*(W-L-R)/(years.length-1);const t=el('text',{x,y:H-12,'text-anchor':'middle',fill:'#66758a','font-size':10});t.textContent=yr.slice(2)});
+series.forEach(s=>{const pts=s.v.map((v,i)=>[L+i*(W-L-R)/(years.length-1),H-B-(v/16)*(H-T-B)]);el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});pts.forEach((p,i)=>{el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color});if(i===10){const tx=el('text',{x:p[0]-5,y:p[1]-10,'text-anchor':'end',fill:s.color,'font-size':11,'font-weight':700});tx.textContent=s.v[i].toFixed(1)}})});
+const ageData=[['19~29세',1.2],['30~39세',4.5],['40~49세',9.3],['50~59세',14.6],['60~69세',28.3],['70세 이상',31.2]];
+document.getElementById('ages').innerHTML=ageData.map(([n,v])=>'<div class="age-row"><span>'+n+'</span><div class="track"><div class="bar" style="width:'+(v/35*100)+'%"></div></div><b>'+v.toFixed(1)+'%</b></div>').join('');
+const sex=[['연령','전체','남자','여자'],['19세 이상',10.6,13.3,7.8],['19~29세',1.2,1.2,1.2],['30~39세',4.5,6.5,2.1],['40~49세',9.3,13.7,4.8],['50~59세',14.6,16.6,12.5],['60~69세',28.3,35.5,21.1],['70세 이상',31.2,34.8,28.5]];
+document.getElementById('sexage').innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:center;font-size:14px"><thead><tr>'+sex[0].map(x=>'<th style="padding:10px;border-bottom:2px solid #e5ebf2;color:#66758a">'+x+'</th>').join('')+'</tr></thead><tbody>'+sex.slice(1).map(row=>'<tr>'+row.map((x,i)=>'<td style="padding:11px;border-bottom:1px solid #e5ebf2;'+(i===0?'text-align:left;font-weight:600':'')+'">'+(i===0?x:Number(x).toFixed(1)+'%')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+</script>
+</body></html>
