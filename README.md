@@ -1,9 +1,17 @@
 # 대한민국 당뇨병 유병률 통계 및 대시보드
 
-질병관리청 「2024 국민건강영양조사」 자료를 정리한 당뇨병 유병률 대시보드입니다.
+질병관리청 「2024 국민건강영양조사」 자료를 바탕으로 당뇨병 유병률을 정리하고 시각화한 프로젝트입니다.
 
-## 대시보드 보기
-GitHub Pages 배포 후: `https://hsc-class02.github.io/HEJ_diabetes/`
+## 대시보드 바로가기
+
+1. **[기본 대시보드 – 연도별 추이와 주요 지표](./index.html)**  
+   2014~2024년 유병률 변화, 2024년 전체·남녀 유병률, 연령별 분포를 확인할 수 있습니다.
+2. **[분석 대시보드 – 연령·성별 비교](./insights.html)**  
+   연령대별 유병률, 남녀 차이, 주요 통계 해석을 별도로 정리했습니다.
+
+GitHub Pages를 활성화하면 웹 주소는 다음과 같습니다.
+- 기본 대시보드: https://hsc-class02.github.io/HEJ_diabetes/
+- 분석 대시보드: https://hsc-class02.github.io/HEJ_diabetes/insights.html
 
 ## 2024년 주요 지표 (만 19세 이상)
 - 전체: **10.6%**
@@ -40,7 +48,8 @@ GitHub Pages 배포 후: `https://hsc-class02.github.io/HEJ_diabetes/`
 | 2024 | 10.6 | 13.3 | 7.8 |
 
 ## 파일 안내
-- `index.html`: 그래프와 주요 지표를 포함한 대시보드
+- `index.html`: 기본 대시보드
+- `insights.html`: 연령·성별 비교 분석 대시보드
 - `data/diabetes_prevalence_trend.csv`: 2014~2024년 성별 추이 데이터
 - `data/diabetes_prevalence_by_age_2024.csv`: 2024년 연령별·성별 데이터
 
