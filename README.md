@@ -42,8 +42,10 @@
 
 ## 자료 출처
 
-1. 질병관리청, 「2024 국민건강영양조사 결과(만성질환_당뇨병)」: https://www.kdca.go.kr/bbs/capital/153/224584/download.do
-2. 질병관리청, 「당뇨병 예방·관리, 생활 속에서 시작하세요」: https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMjE1NDY2JTJGYXJ0Y2xWaWV3LmRvJTNG
+1. 국제당뇨병연맹(IDF), 2024년 국가별 연령표준화 유병률: https://diabetesatlas.org/data-by-indicator/diabetes-estimates-20-79-y/age-adjusted-comparative-prevalence-of-diabetes/
+2. 국제당뇨병연맹(IDF), 대한민국 국가 보고서: https://diabetesatlas.org/data-by-location/country/republic-of-korea/
+3. 질병관리청, 「2024 국민건강영양조사 결과(만성질환_당뇨병)」: https://www.kdca.go.kr/bbs/capital/153/224584/download.do
+4. 질병관리청, 「당뇨병 예방·관리, 생활 속에서 시작하세요」: https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMjE1NDY2JTJGYXJ0Y2xWaWV3LmRvJTNG
 
 > 참고: 2014~2024년 추이 비교 시 2022년 임상검사 분석기관 변경에 유의해야 합니다. 본 대시보드는 공개된 조사 결과를 정리한 학습·분석용 자료이며 실시간 자동 갱신 자료는 아닙니다.
 
