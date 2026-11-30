@@ -3,50 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>당뇨병 통계 대시보드</title>
+<meta name="description" content="질병관리청 국민건강영양조사 자료를 바탕으로 대한민국 당뇨병 유병률을 연도별, 연령별, 성별로 살펴보는 통계 대시보드">
+<title>대한민국 당뇨병 통계 대시보드</title>
 <style>
-:root{--navy:#173b66;--blue:#3978bd;--ink:#243247;--muted:#66758a;--line:#e5ebf2;--bg:#f4f7fb}
+:root{--navy:#173b66;--blue:#3478bd;--sky:#8bb9e8;--teal:#1b9a91;--rose:#df8291;--ink:#25364b;--muted:#718096;--line:#e5ebf2;--bg:#f3f6fa;--white:#fff}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-header{background:linear-gradient(120deg,#15375f,#2d6da9);color:#fff;padding:58px 22px 68px}
-.wrap{max-width:1080px;margin:auto}
-.eyebrow{font-size:12px;letter-spacing:2px;opacity:.8;font-weight:700}
-h1{font-size:clamp(30px,5vw,48px);margin:14px 0 12px;line-height:1.2}
-.lead{font-size:16px;line-height:1.8;max-width:680px;color:#e4eef9;margin:0}
-main{max-width:1080px;margin:-30px auto 0;padding:0 22px 56px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 32px rgba(24,55,91,.08);min-height:260px;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(24,55,91,.13)}
-.num{width:42px;height:42px;border-radius:12px;background:#eaf2ff;color:#2865a5;display:grid;place-items:center;font-weight:800}
-h2{font-size:23px;margin:20px 0 10px}
-.desc{color:var(--muted);line-height:1.75;margin:0 0 22px}
-.link{margin-top:auto;color:#2865a5;font-weight:750}
-footer{max-width:1080px;margin:0 auto;padding:0 22px 34px;color:var(--muted);font-size:13px;line-height:1.7}
-@media(max-width:680px){header{padding:42px 20px 58px}.cards{grid-template-columns:1fr}main{padding:0 16px 40px}.card{min-height:220px}}
+header{background:linear-gradient(125deg,#15375f,#286da9);color:#fff;padding:34px 24px 54px}
+.wrap{max-width:1180px;margin:0 auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:1.7px;font-weight:800;color:#d7e8fa}
+.updated{font-size:12px;color:#d7e8fa}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.25;margin:30px 0 12px;letter-spacing:-1.2px}
+.subtitle{max-width:760px;color:#e0ebf7;line-height:1.8;margin:0;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+nav a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;font-size:13px}
+nav a:hover{background:#ffffff20}
+main{max-width:1180px;margin:-25px auto 0;padding:0 22px 52px}
+.section{margin-top:30px;scroll-margin-top:18px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 14px;flex-wrap:wrap}
+h2{font-size:21px;margin:0;color:var(--navy);letter-spacing:-.4px}
+.section-note{font-size:12px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.panel,.kpi{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px rgba(28,57,88,.045)}
+.kpi{padding:20px 20px 18px}
+.kpi-label{font-size:13px;color:var(--muted);font-weight:650}
+.kpi-value{font-size:32px;letter-spacing:-1px;font-weight:800;color:var(--navy);margin:9px 0 3px}
+.kpi-sub{font-size:12px;color:var(--muted)}
+.panel{padding:22px}
+.chart-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.chart-title{font-weight:750;color:var(--navy);font-size:15px;margin:0 0 4px}
+.chart-sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:5px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.insight{padding:19px;border-radius:14px;background:#f7faff;border:1px solid #e4edf7}
+.insight strong{display:block;color:var(--navy);font-size:15px;margin-bottom:7px}
+.insight p{font-size:13px;line-height:1.75;color:#5f7085;margin:0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}
+th,td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:#f6f9fc;color:#53657b;font-weight:750}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fbff}
+.source{font-size:12px;color:var(--muted);line-height:1.8}
+.source a{color:#286aa8}
+.note{background:#fff8e9;border:1px solid #f3e4bd;border-radius:12px;padding:14px 16px;color:#77613a;font-size:12px;line-height:1.75;margin-top:14px}
+.status{font-size:12px;color:var(--muted);margin-top:10px}
+footer{max-width:1180px;margin:auto;padding:0 22px 34px;color:var(--muted);font-size:12px;line-height:1.8}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.insights{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:26px 18px 45px}main{padding:0 14px 40px}.kpi{padding:16px}.kpi-value{font-size:27px}.panel{padding:16px}.section-head{align-items:start}nav a{font-size:12px;padding:7px 11px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="eyebrow">DIABETES STATISTICS · DASHBOARD</div>
-<h1>당뇨병 통계 대시보드</h1>
-<p class="lead">대한민국 당뇨병 유병률의 변화와 연령·성별에 따른 차이를 한곳에서 확인할 수 있습니다. 아래 메뉴를 선택해 원하는 분석 페이지로 이동하세요.</p>
-</div></header>
+<header>
+ <div class="wrap">
+  <div class="topline"><div class="brand">HEALTH DATA · DIABETES DASHBOARD</div><div class="updated">자료 기준: 2024년 국민건강영양조사</div></div>
+  <h1>대한민국 당뇨병 통계 대시보드</h1>
+  <p class="subtitle">당뇨병 유병률의 연도별 변화와 연령·성별 차이를 데이터로 살펴봅니다. 저장소에 등록된 통계 CSV 파일을 읽어 그래프와 표를 구성합니다.</p>
+  <nav aria-label="페이지 내 메뉴">
+   <a href="#overview">핵심 지표</a><a href="#trend">연도별 추이</a><a href="#age">연령·성별 비교</a><a href="#insight">주요 해석</a><a href="#data">통계 자료</a>
+  </nav>
+ </div>
+</header>
 <main>
-<section class="cards" aria-label="대시보드 메뉴">
-<a class="card" href="dashboard.html">
-<div class="num">01</div>
-<h2>당뇨병 유병률 현황</h2>
-<p class="desc">2014년부터 2024년까지의 당뇨병 유병률 추이와 2024년 주요 통계를 확인합니다.</p>
-<span class="link">첫 번째 대시보드 보기 →</span>
-</a>
-<a class="card" href="insights.html">
-<div class="num">02</div>
-<h2>연령별·성별 상세 분석</h2>
-<p class="desc">연령대별 유병률과 남녀 차이를 비교하고 주요 통계와 분석 내용을 살펴봅니다.</p>
-<span class="link">두 번째 대시보드 보기 →</span>
-</a>
-</section>
+ <section class="section" id="overview">
+  <div class="section-head"><h2>핵심 지표</h2><span class="section-note">만 19세 이상 · 2024년</span></div>
+  <div class="kpis">
+   <article class="kpi"><div class="kpi-label">전체 유병률</div><div class="kpi-value" id="kpiOverall">10.6%</div><div class="kpi-sub">성인 전체</div></article>
+   <article class="kpi"><div class="kpi-label">남자 유병률</div><div class="kpi-value" id="kpiMale">13.3%</div><div class="kpi-sub">성인 남자</div></article>
+   <article class="kpi"><div class="kpi-label">여자 유병률</div><div class="kpi-value" id="kpiFemale">7.8%</div><div class="kpi-sub">성인 여자</div></article>
+   <article class="kpi"><div class="kpi-label">남녀 유병률 차이</div><div class="kpi-value" id="kpiGap">5.5%p</div><div class="kpi-sub">남자 유병률 - 여자 유병률</div></article>
+  </div>
+ </section>
+
+ <section class="section" id="trend">
+  <div class="section-head"><h2>연도별 당뇨병 유병률 추이</h2><span class="section-note">2014~2024년 · 단위: %</span></div>
+  <div class="panel">
+   <p class="chart-title">성별 유병률 변화</p><p class="chart-sub">연도별 전체·남자·여자 유병률을 비교합니다.</p>
+   <svg id="trendChart" class="chart" viewBox="0 0 900 360" role="img" aria-label="2014년부터 2024년까지 당뇨병 유병률 추이 그래프"></svg>
+   <div class="legend"><span><i class="dot" style="background:#3478bd"></i>전체</span><span><i class="dot" style="background:#1b9a91"></i>남자</span><span><i class="dot" style="background:#df8291"></i>여자</span></div>
+   <div class="status" id="trendStatus">저장소의 연도별 통계 파일을 불러오는 중입니다.</div>
+  </div>
+ </section>
+
+ <section class="section" id="age">
+  <div class="section-head"><h2>연령대별·성별 유병률</h2><span class="section-note">2024년 · 단위: %</span></div>
+  <div class="panel">
+   <p class="chart-title">연령이 높아질수록 증가하는 유병률</p><p class="chart-sub">만 19세 이상 전체 수치를 제외한 연령대별 비교입니다.</p>
+   <svg id="ageChart" class="chart" viewBox="0 0 900 390" role="img" aria-label="2024년 연령대별 남녀 당뇨병 유병률 그래프"></svg>
+   <div class="legend"><span><i class="dot" style="background:#3478bd"></i>전체</span><span><i class="dot" style="background:#1b9a91"></i>남자</span><span><i class="dot" style="background:#df8291"></i>여자</span></div>
+  </div>
+ </section>
+
+ <section class="section" id="insight">
+  <div class="section-head"><h2>주요 통계 해석</h2><span class="section-note">2024년 자료 기준</span></div>
+  <div class="insights">
+   <article class="insight"><strong>연령 증가와 함께 유병률 상승</strong><p>연령대별 유병률은 30대 이후 높아지는 양상을 보이며, 60대와 70세 이상에서 특히 높은 수준을 나타냅니다.</p></article>
+   <article class="insight"><strong>남녀 간 유병률 차이</strong><p>2024년 성인 남자 유병률은 13.3%, 여자는 7.8%로 남자가 5.5%p 높습니다. 연령대별 차이도 함께 살펴볼 필요가 있습니다.</p></article>
+   <article class="insight"><strong>지속적인 예방·관리 필요</strong><p>당뇨병은 조기 발견과 꾸준한 건강관리가 중요합니다. 특히 중·장년층 이후에는 정기적인 검진과 생활습관 관리가 필요합니다.</p></article>
+  </div>
+  <div class="note">해석 시 유의사항: 연도별 비교에는 조사 및 검사 환경의 변화가 영향을 줄 수 있습니다. 특히 2022년 임상검사 분석기관 변경 사항을 고려해 수치를 해석해야 합니다.</div>
+ </section>
+
+ <section class="section" id="data">
+  <div class="section-head"><h2>연령별 상세 통계표</h2><span class="section-note">2024년 · 단위: %</span></div>
+  <div class="panel table-wrap">
+   <table><thead><tr><th>연령대</th><th>전체</th><th>남자</th><th>여자</th></tr></thead><tbody id="ageTable">
+    <tr><td>19세 이상</td><td>10.6</td><td>13.3</td><td>7.8</td></tr>
+    <tr><td>19~29세</td><td>1.2</td><td>1.2</td><td>1.2</td></tr>
+    <tr><td>30~39세</td><td>4.5</td><td>6.5</td><td>2.1</td></tr>
+    <tr><td>40~49세</td><td>9.3</td><td>13.7</td><td>4.8</td></tr>
+    <tr><td>50~59세</td><td>14.6</td><td>16.6</td><td>12.5</td></tr>
+    <tr><td>60~69세</td><td>28.3</td><td>35.5</td><td>21.1</td></tr>
+    <tr><td>70세 이상</td><td>31.2</td><td>34.8</td><td>28.5</td></tr>
+   </tbody></table>
+  </div>
+  <div class="section-head" style="margin-top:24px"><h2>자료 기준 및 출처</h2></div>
+  <div class="panel source">
+   <p><strong>당뇨병 유병률 정의</strong><br>공복혈당 126mg/dL 이상이거나, 의사에게 당뇨병 진단을 받았거나, 혈당강하제 복용 또는 인슐린 주사를 사용하거나, 당화혈색소(HbA1c) 6.5% 이상인 분율입니다.</p>
+   <p><strong>원자료</strong><br><a href="data/diabetes_prevalence_trend.csv">연도별 유병률 CSV</a> · <a href="data/diabetes_prevalence_by_age_2024.csv">2024년 연령별 유병률 CSV</a></p>
+   <p><strong>공식 출처</strong><br><a href="https://www.kdca.go.kr/bbs/capital/153/224584/download.do" target="_blank" rel="noopener">질병관리청, 2024 국민건강영양조사 결과</a><br><a href="https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMjE1NDY2JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener">질병관리청, 당뇨병 예방·관리 안내</a></p>
+   <p>본 대시보드는 저장소에 포함된 공개 통계자료를 시각화한 학습·분석용 자료이며, 개인의 진단이나 치료를 위한 자료가 아닙니다.</p>
+  </div>
+ </section>
 </main>
-<footer>자료 출처: 질병관리청 국민건강영양조사 및 관련 발표 자료<br>본 페이지는 통계 자료를 이해하기 쉽게 정리한 학습·분석용 대시보드입니다.</footer>
+<footer>자료: 질병관리청 국민건강영양조사 · 데이터 파일이 갱신되면 대시보드 그래프와 통계표도 함께 갱신됩니다.</footer>
+<script>
+const colors={overall:'#3478bd',male:'#1b9a91',female:'#df8291'};
+const fallbackTrend=[
+{year:2014,overall:9.3,male:11.2,female:7.5},{year:2015,overall:8.0,male:9.1,female:7.0},{year:2016,overall:9.7,male:11.1,female:8.3},{year:2017,overall:9.1,male:10.9,female:7.3},{year:2018,overall:9.2,male:11.2,female:7.1},{year:2019,overall:9.5,male:11.1,female:8.0},{year:2020,overall:10.7,male:13.0,female:8.2},{year:2021,overall:10.3,male:12.8,female:7.8},{year:2022,overall:9.1,male:11.2,female:6.9},{year:2023,overall:9.4,male:12.0,female:6.9},{year:2024,overall:10.6,male:13.3,female:7.8}];
+const fallbackAge=[
+{age_group:'19세 이상',overall:10.6,male:13.3,female:7.8},{age_group:'19~29세',overall:1.2,male:1.2,female:1.2},{age_group:'30~39세',overall:4.5,male:6.5,female:2.1},{age_group:'40~49세',overall:9.3,male:13.7,female:4.8},{age_group:'50~59세',overall:14.6,male:16.6,female:12.5},{age_group:'60~69세',overall:28.3,male:35.5,female:21.1},{age_group:'70세 이상',overall:31.2,male:34.8,female:28.5}];
+function parseCSV(text){const lines=text.trim().split(/\r?\n/);const headers=lines.shift().split(',');return lines.map(line=>{const values=line.split(',');const row={};headers.forEach((h,i)=>row[h]=values[i]);return row;});}
+function num(v){return Number(v);}
+function svgEl(tag,attrs,text){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(attrs||{}).forEach(k=>el.setAttribute(k,attrs[k]));if(text!==undefined)el.textContent=text;return el;}
+function renderTrend(data){
+ const svg=document.getElementById('trendChart');svg.innerHTML='';const W=900,H=360,L=55,R=25,T=18,B=48,plotW=W-L-R,plotH=H-T-B,max=16;
+ [0,4,8,12,16].forEach(v=>{const y=T+plotH-(v/max)*plotH;svg.appendChild(svgEl('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#e8edf3','stroke-width':1}));svg.appendChild(svgEl('text',{x:L-12,y:y+4,'text-anchor':'end','font-size':12,fill:'#718096'},v+'%'));});
+ data.forEach((d,i)=>{const x=L+(i/(data.length-1))*plotW;svg.appendChild(svgEl('text',{x:x,y:H-17,'text-anchor':'middle','font-size':11,fill:'#718096'},String(d.year)));});
+ ['overall','male','female'].forEach(key=>{const points=data.map((d,i)=>{const x=L+(i/(data.length-1))*plotW;const y=T+plotH-(num(d[key])/max)*plotH;return [x,y];});svg.appendChild(svgEl('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:colors[key],'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));points.forEach((p,i)=>svg.appendChild(svgEl('circle',{cx:p[0],cy:p[1],r:i===data.length-1?5:3.5,fill:colors[key],stroke:'#fff','stroke-width':1.5})));});
+}
+function renderAge(data){
+ const svg=document.getElementById('ageChart');svg.innerHTML='';const rows=data.filter(d=>d.age_group!=='19세 이상');const W=900,H=390,L=48,R=20,T=20,B=62,plotW=W-L-R,plotH=H-T-B,max=40;
+ [0,10,20,30,40].forEach(v=>{const y=T+plotH-(v/max)*plotH;svg.appendChild(svgEl('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#e8edf3','stroke-width':1}));svg.appendChild(svgEl('text',{x:L-10,y:y+4,'text-anchor':'end','font-size':12,fill:'#718096'},v+'%'));});
+ const groupW=plotW/rows.length,barW=Math.min(30,groupW*.19),gap=5;
+ rows.forEach((d,i)=>{const center=L+groupW*(i+.5);svg.appendChild(svgEl('text',{x:center,y:H-28,'text-anchor':'middle','font-size':12,fill:'#5f7085'},d.age_group));['overall','male','female'].forEach((key,j)=>{const value=num(d[key]);const h=value/max*plotH;const x=center-(1.5*barW+gap)+j*(barW+gap);const y=T+plotH-h;svg.appendChild(svgEl('rect',{x:x,y:y,width:barW,height:h,rx:4,fill:colors[key]}));svg.appendChild(svgEl('text',{x:x+barW/2,y:y-7,'text-anchor':'middle','font-size':10,fill:'#52647a'},value.toFixed(1)));});});
+}
+function renderTable(data){document.getElementById('ageTable').innerHTML=data.map(d=>'<tr><td>'+d.age_group+'</td><td>'+num(d.overall).toFixed(1)+'</td><td>'+num(d.male).toFixed(1)+'</td><td>'+num(d.female).toFixed(1)+'</td></tr>').join('');}
+function updateKpis(data){const d=data.find(x=>Number(x.year)===2024)||data[data.length-1];document.getElementById('kpiOverall').textContent=num(d.overall).toFixed(1)+'%';document.getElementById('kpiMale').textContent=num(d.male).toFixed(1)+'%';document.getElementById('kpiFemale').textContent=num(d.female).toFixed(1)+'%';document.getElementById('kpiGap').textContent=(num(d.male)-num(d.female)).toFixed(1)+'%p';}
+async function loadData(){
+ let trend=fallbackTrend,age=fallbackAge;let loaded=0;
+ try{const r=await fetch('data/diabetes_prevalence_trend.csv');if(r.ok){trend=parseCSV(await r.text());loaded++;}}catch(e){}
+ try{const r=await fetch('data/diabetes_prevalence_by_age_2024.csv');if(r.ok){age=parseCSV(await r.text());loaded++;}}catch(e){}
+ updateKpis(trend);renderTrend(trend);renderAge(age);renderTable(age);
+ document.getElementById('trendStatus').textContent=loaded===2?'저장소의 CSV 원자료 2개를 불러와 시각화했습니다.':'저장소 원자료를 불러오지 못해 화면 내 기본 통계값으로 표시했습니다.';
+}
+loadData();
+</script>
 </body>
 </html>
