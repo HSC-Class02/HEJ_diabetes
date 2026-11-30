@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>당뇨병 통계 분석 대시보드 | 연령·성별 비교</title>
+<style>
+:root{--navy:#173b66;--blue:#3978bd;--sky:#8db8e8;--ink:#243247;--muted:#68788d;--line:#e5ebf2;--bg:#f4f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(120deg,#142f50,#286aa8);color:#fff;padding:34px max(20px,calc((100% - 1080px)/2))}
+header p{margin:8px 0 0;opacity:.85}.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.nav a{color:#fff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:8px 13px;font-size:13px}
+main{max-width:1080px;margin:24px auto;padding:0 18px 42px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 5px 18px #18395b08}.metric small{color:var(--muted)}.metric strong{display:block;font-size:32px;color:var(--navy);margin:7px 0}.metric p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.card h2{font-size:18px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 17px}
+.barrow{display:grid;grid-template-columns:76px 1fr 48px;gap:9px;align-items:center;margin:13px 0;font-size:13px}.track{height:13px;background:#edf2f7;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.barrow b{text-align:right}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 14px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:right}th,td{padding:11px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}th:first-child,td:first-child{text-align:left}tbody tr:last-child{font-weight:700;background:#f5f8fc}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.insight{background:#f5f8fc;border-radius:12px;padding:15px}.insight b{display:block;color:var(--navy);font-size:15px;margin-bottom:6px}.insight span{font-size:13px;line-height:1.6;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:15px}footer{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}footer a{color:#2768a6}
+@media(max-width:720px){.grid,.two,.insights{grid-template-columns:1fr}.metric strong{font-size:28px}}
+</style></head>
+<body>
+<header><div style="max-width:1080px;margin:auto"><div style="font-size:12px;letter-spacing:.08em;opacity:.8">DIABETES DATA · ANALYSIS 02</div><h1 style="margin:8px 0 0;font-size:clamp(25px,4vw,36px)">연령·성별로 살펴보는 당뇨병</h1><p>2024년 국민건강영양조사 · 연령대별 차이와 성별 격차 분석</p><nav class="nav"><a href="./index.html">← 기본 대시보드</a><a href="https://github.com/HSC-Class02/HEJ_diabetes">GitHub 저장소</a></nav></div></header>
+<main>
+<section class="grid">
+<div class="card metric"><small>가장 높은 연령대</small><strong>70세 이상</strong><p>전체 유병률 31.2%로 연령대 중 가장 높음</p></div>
+<div class="card metric"><small>60세 이상 전체 유병률</small><strong>약 29.8%</strong><p>60~69세 28.3%, 70세 이상 31.2%</p></div>
+<div class="card metric"><small>성별 유병률 차이</small><strong>5.5%p</strong><p>전체 성인 기준 남자 13.3%, 여자 7.8%</p></div>
+</section>
+<section class="two">
+<div class="card"><h2>연령대별 유병률</h2><p class="sub">전체 인구 · 단위 %</p><div id="agebars"></div><p class="note">막대 길이는 유병률에 비례합니다.</p></div>
+<div class="card"><h2>연령대별 성별 비교</h2><p class="sub">2024년 · 단위 %</p><div class="legend"><span><i class="dot" style="background:#3978bd"></i>남자</span><span><i class="dot" style="background:#8db8e8"></i>여자</span></div><div id="sexbars"></div></div>
+</section>
+<section class="card" style="margin-top:14px"><h2>연령별·성별 상세 데이터</h2><p class="sub">질병관리청 발표 수치 · 단위 %</p><div style="overflow-x:auto"><table><thead><tr><th>연령</th><th>전체</th><th>남자</th><th>여자</th><th>남녀 차이</th></tr></thead><tbody id="table"></tbody></table></div>
+<div class="insights">
+<div class="insight"><b>연령에 따른 증가</b><span>전체 유병률은 30~39세 4.5%에서 70세 이상 31.2%로 높아집니다.</span></div>
+<div class="insight"><b>중장년층의 성별 차이</b><span>40~49세 남녀 차이는 8.9%p이며, 60~69세는 14.4%p입니다.</span></div>
+<div class="insight"><b>고령층의 높은 부담</b><span>60세 이상 연령대에서 전체 유병률이 28%를 넘어 예방과 관리가 중요합니다.</span></div>
+</div></section>
+<section class="card note"><b>해석 시 유의사항</b><br>이 화면은 2024년 조사 결과를 연령과 성별 관점에서 재구성한 것입니다. 연령별 수치는 각 연령대 내 유병률이며, 연령대 인구 규모를 반영한 환자 수가 아닙니다. 통계적 인과관계를 의미하지 않습니다.
+<footer>자료 출처: 질병관리청, 2024 국민건강영양조사 및 2024년 연령별·성별 당뇨병 유병률 발표 자료.<br><a href="https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMjE1NDY2JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener">질병관리청 원문 확인</a> · <a href="https://www.kdca.go.kr/bbs/capital/153/224584/download.do" target="_blank" rel="noopener">조사 통계자료</a></footer>
+</section></main>
+<script>
+const rows=[['19세 이상',10.6,13.3,7.8],['19~29세',1.2,1.2,1.2],['30~39세',4.5,6.5,2.1],['40~49세',9.3,13.7,4.8],['50~59세',14.6,16.6,12.5],['60~69세',28.3,35.5,21.1],['70세 이상',31.2,34.8,28.5]];
+document.getElementById('agebars').innerHTML=rows.slice(1).map(r=>'<div class="barrow"><span>'+r[0]+'</span><div class="track"><div class="fill" style="width:'+r[1]/35*100+'%;background:#3978bd"></div></div><b>'+r[1].toFixed(1)+'%</b></div>').join('');
+document.getElementById('sexbars').innerHTML=rows.slice(1).map(r=>'<div style="margin:12px 0"><div style="font-size:13px;margin-bottom:6px">'+r[0]+'</div><div class="track" style="margin-bottom:5px"><div class="fill" style="width:'+r[2]/40*100+'%;background:#3978bd"></div></div><div class="track"><div class="fill" style="width:'+r[3]/40*100+'%;background:#8db8e8"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#68788d;margin-top:4px"><span>남 '+r[2].toFixed(1)+'%</span><span>여 '+r[3].toFixed(1)+'%</span></div></div>').join('');
+document.getElementById('table').innerHTML=rows.map((r,i)=>'<tr>'+[r[0],r[1].toFixed(1)+'%',r[2].toFixed(1)+'%',r[3].toFixed(1)+'%',(r[2]-r[3]).toFixed(1)+'%p'].map((v,j)=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+</script></body></html>
