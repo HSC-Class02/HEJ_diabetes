@@ -102,6 +102,12 @@ footer{max-width:1180px;margin:auto;padding:0 22px 34px;color:var(--muted);font-
 
  <section class="section" id="country">
   <div class="section-head"><h2>국가별 당뇨병 유병률 비교</h2><span class="section-note">2024년 · 성인 20~79세 · 연령표준화 · 단위: %</span></div>
+  <div class="kpis country-kpis" aria-label="국가별 유병률 핵심 비교">
+   <article class="kpi"><div class="kpi-label">대한민국</div><div class="kpi-value" id="countryKorea">9.6%</div><div class="kpi-sub">연령표준화 유병률</div></article>
+   <article class="kpi"><div class="kpi-label">세계 평균</div><div class="kpi-value" id="countryWorld">11.1%</div><div class="kpi-sub">연령표준화 유병률</div></article>
+   <article class="kpi"><div class="kpi-label">비교 국가 중 최고</div><div class="kpi-value" id="countryHighest">31.4%</div><div class="kpi-sub" id="countryHighestName">파키스탄 · 연령표준화 유병률</div></article>
+   <article class="kpi"><div class="kpi-label">대한민국과 세계 평균 차이</div><div class="kpi-value" id="countryGap">-1.5%p</div><div class="kpi-sub">대한민국 - 세계 평균</div></article>
+  </div>
   <div class="panel">
    <p class="chart-title">국가별 연령표준화 유병률</p><p class="chart-sub">연령구조 차이를 보정한 국제 비교 지표입니다. 아래 표에서 각 국가의 실제 추정 유병률도 함께 확인할 수 있습니다.</p>
    <svg id="countryChart" class="chart" viewBox="0 0 900 440" role="img" aria-label="2024년 국가별 당뇨병 연령표준화 유병률 비교 그래프"></svg>
@@ -169,6 +175,13 @@ function renderAge(data){
 }
 function renderTable(data){document.getElementById('ageTable').innerHTML=data.map(d=>'<tr><td>'+d.age_group+'</td><td>'+num(d.overall).toFixed(1)+'</td><td>'+num(d.male).toFixed(1)+'</td><td>'+num(d.female).toFixed(1)+'</td></tr>').join('');}
 function renderCountry(data){
+ const korea=data.find(d=>d.country==='대한민국');
+ const world=data.find(d=>d.country==='세계 평균');
+ const highest=data.filter(d=>d.country!=='세계 평균').slice().sort((a,b)=>num(b.age_adjusted_prevalence)-num(a.age_adjusted_prevalence))[0];
+ if(korea)document.getElementById('countryKorea').textContent=num(korea.age_adjusted_prevalence).toFixed(1)+'%';
+ if(world)document.getElementById('countryWorld').textContent=num(world.age_adjusted_prevalence).toFixed(1)+'%';
+ if(highest){document.getElementById('countryHighest').textContent=num(highest.age_adjusted_prevalence).toFixed(1)+'%';document.getElementById('countryHighestName').textContent=highest.country+' · 연령표준화 유병률';}
+ if(korea&&world){const gap=num(korea.age_adjusted_prevalence)-num(world.age_adjusted_prevalence);document.getElementById('countryGap').textContent=(gap>0?'+':'')+gap.toFixed(1)+'%p';}
  const svg=document.getElementById('countryChart');svg.innerHTML='';
  const rows=data.filter(d=>d.country!=='세계 평균').slice().sort((a,b)=>num(b.age_adjusted_prevalence)-num(a.age_adjusted_prevalence));
  const W=900,H=Math.max(440,rows.length*35+35),L=125,R=70,T=18,rowH=34,max=35;
