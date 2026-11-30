@@ -103,14 +103,14 @@ footer{max-width:1180px;margin:auto;padding:0 22px 34px;color:var(--muted);font-
  <section class="section" id="country">
   <div class="section-head"><h2>국가별 당뇨병 유병률 비교</h2><span class="section-note">2024년 · 성인 20~79세 · 연령표준화 · 단위: %</span></div>
   <div class="panel">
-   <p class="chart-title">국가별 유병률</p><p class="chart-sub">국가 간 연령구조 차이를 보정한 국제 비교 지표입니다. 막대는 높은 유병률 순으로 표시됩니다.</p>
+   <p class="chart-title">국가별 연령표준화 유병률</p><p class="chart-sub">연령구조 차이를 보정한 국제 비교 지표입니다. 아래 표에서 각 국가의 실제 추정 유병률도 함께 확인할 수 있습니다.</p>
    <svg id="countryChart" class="chart" viewBox="0 0 900 440" role="img" aria-label="2024년 국가별 당뇨병 연령표준화 유병률 비교 그래프"></svg>
    <div class="status" id="countryStatus">국가별 통계 파일을 불러오는 중입니다.</div>
   </div>
   <div class="panel table-wrap" style="margin-top:14px">
-   <table><thead><tr><th>국가·지역</th><th>유병률</th><th>기준 연령</th><th>지표</th></tr></thead><tbody id="countryTable"></tbody></table>
+   <table><thead><tr><th>국가·지역</th><th>국가별 추정 유병률</th><th>연령표준화 유병률</th><th>당뇨병 환자 수</th><th>미진단 비율</th></tr></thead><tbody id="countryTable"></tbody></table>
   </div>
-  <div class="note">국가별 수치는 국제당뇨병연맹(IDF) Diabetes Atlas 2025의 2024년 추정치입니다. 진단된 당뇨병과 미진단 당뇨병을 포함하며, 20~79세 성인을 대상으로 연령표준화한 값입니다. 국내 국민건강영양조사(만 19세 이상) 수치와 직접 같은 기준으로 비교하면 안 됩니다.</div>
+  <div class="note">국가별 수치는 국제당뇨병연맹(IDF) Diabetes Atlas 제11판(2025)의 2024년 추정치입니다. 국가별 추정 유병률은 각 나라의 실제 인구 연령구조를 반영한 값이고, 연령표준화 유병률은 세계 표준 인구의 연령구조에 맞춰 보정한 국가 간 비교용 값입니다. 두 수치는 서로 다르므로 혼용하면 안 됩니다. 진단·미진단 당뇨병을 모두 포함하며 대상 연령은 20~79세입니다. 국내 국민건강영양조사(만 19세 이상)와는 조사·추정 방법이 달라 직접 동일 지표로 비교할 수 없습니다.</div>
  </section>
 
  <section class="section" id="insight">
@@ -170,12 +170,12 @@ function renderAge(data){
 function renderTable(data){document.getElementById('ageTable').innerHTML=data.map(d=>'<tr><td>'+d.age_group+'</td><td>'+num(d.overall).toFixed(1)+'</td><td>'+num(d.male).toFixed(1)+'</td><td>'+num(d.female).toFixed(1)+'</td></tr>').join('');}
 function renderCountry(data){
  const svg=document.getElementById('countryChart');svg.innerHTML='';
- const rows=data.slice().sort((a,b)=>num(b.prevalence_2024)-num(a.prevalence_2024));
+ const rows=data.filter(d=>d.country!=='세계 평균').slice().sort((a,b)=>num(b.age_adjusted_prevalence)-num(a.age_adjusted_prevalence));
  const W=900,H=Math.max(440,rows.length*35+35),L=125,R=70,T=18,rowH=34,max=35;
  svg.setAttribute('viewBox','0 0 '+W+' '+H);
  [0,10,20,30].forEach(v=>{const x=L+(v/max)*(W-L-R);svg.appendChild(svgEl('line',{x1:x,y1:T,x2:x,y2:H-18,stroke:'#e8edf3','stroke-width':1}));svg.appendChild(svgEl('text',{x:x,y:H-3,'text-anchor':'middle','font-size':11,fill:'#718096'},v+'%'));});
- rows.forEach((d,i)=>{const y=T+i*rowH+5,v=num(d.prevalence_2024),w=(v/max)*(W-L-R);svg.appendChild(svgEl('text',{x:L-12,y:y+17,'text-anchor':'end','font-size':12,fill:'#52647a'},d.country));svg.appendChild(svgEl('rect',{x:L,y:y,width:w,height:19,rx:4,fill:d.country==='대한민국'?'#1b9a91':'#3478bd'}));svg.appendChild(svgEl('text',{x:L+w+8,y:y+15,'font-size':11,fill:'#52647a'},v.toFixed(1)+'%'));});
- document.getElementById('countryTable').innerHTML=rows.map(d=>'<tr><td>'+d.country+'</td><td>'+num(d.prevalence_2024).toFixed(1)+'%</td><td>'+d.age_group+'</td><td>'+d.indicator+'</td></tr>').join('');
+ rows.forEach((d,i)=>{const y=T+i*rowH+5,v=num(d.age_adjusted_prevalence),w=(v/max)*(W-L-R);svg.appendChild(svgEl('text',{x:L-12,y:y+17,'text-anchor':'end','font-size':12,fill:'#52647a'},d.country));svg.appendChild(svgEl('rect',{x:L,y:y,width:w,height:19,rx:4,fill:d.country==='대한민국'?'#1b9a91':'#3478bd'}));svg.appendChild(svgEl('text',{x:L+w+8,y:y+15,'font-size':11,fill:'#52647a'},v.toFixed(1)+'%'));});
+ const world=data.find(d=>d.country==='세계 평균');const display=world?[world,...rows]:rows;document.getElementById('countryTable').innerHTML=display.map(d=>'<tr><td>'+d.country+'</td><td>'+num(d.national_prevalence).toFixed(1)+'%</td><td>'+num(d.age_adjusted_prevalence).toFixed(1)+'%</td><td>'+(d.adults_with_diabetes_20_79_thousands?num(d.adults_with_diabetes_20_79_thousands).toLocaleString('en-US',{maximumFractionDigits:1})+'천 명':'-')+'</td><td>'+(d.undiagnosed_percentage?num(d.undiagnosed_percentage).toFixed(1)+'%':'-')+'</td></tr>').join('');
 }
 function updateKpis(data){const d=data.find(x=>Number(x.year)===2024)||data[data.length-1];document.getElementById('kpiOverall').textContent=num(d.overall).toFixed(1)+'%';document.getElementById('kpiMale').textContent=num(d.male).toFixed(1)+'%';document.getElementById('kpiFemale').textContent=num(d.female).toFixed(1)+'%';document.getElementById('kpiGap').textContent=(num(d.male)-num(d.female)).toFixed(1)+'%p';}
 async function loadData(){
