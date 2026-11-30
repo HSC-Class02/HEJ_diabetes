@@ -1,12 +1,12 @@
-country,prevalence_2024,unit,age_group,indicator
-대한민국,9.6,percent,20-79세,연령표준화 유병률
-일본,8.1,percent,20-79세,연령표준화 유병률
-중국,11.9,percent,20-79세,연령표준화 유병률
-인도,10.5,percent,20-79세,연령표준화 유병률
-미국,13.7,percent,20-79세,연령표준화 유병률
-싱가포르,11.4,percent,20-79세,연령표준화 유병률
-호주,7.4,percent,20-79세,연령표준화 유병률
-파키스탄,31.4,percent,20-79세,연령표준화 유병률
-프랑스,6.5,percent,20-79세,연령표준화 유병률
-독일,7.8,percent,20-79세,연령표준화 유병률
-세계 평균,11.1,percent,20-79세,연령표준화 유병률
+country,national_prevalence,age_adjusted_prevalence,adults_with_diabetes_20_79_thousands,undiagnosed_percentage,year,source
+세계 평균,11.1,11.1,588700,,2024,IDF Diabetes Atlas 11th edition 2025
+대한민국,12.2,9.6,5030.1,28.3,2024,IDF Diabetes Atlas 11th edition 2025
+일본,12.0,8.1,10763.5,31.3,2024,IDF Diabetes Atlas 11th edition 2025
+중국,13.79,11.9,147981.2,49.7,2024,IDF Diabetes Atlas 11th edition 2025
+인도,9.5,10.5,89826.9,43.0,2024,IDF Diabetes Atlas 11th edition 2025
+미국,15.7,13.7,38536.4,24.8,2024,IDF Diabetes Atlas 11th edition 2025
+파키스탄,26.5,31.4,34532.4,26.9,2024,IDF Diabetes Atlas 11th edition 2025
+싱가포르,14.1,11.4,699.1,37.3,2024,IDF Diabetes Atlas 11th edition 2025
+호주,8.85,7.4,1693.7,28.0,2024,IDF Diabetes Atlas 11th edition 2025
+프랑스,9.0,6.5,4107.0,24.1,2024,IDF Diabetes Atlas 11th edition 2025
+독일,10.6,7.8,6485.3,20.4,2024,IDF Diabetes Atlas 11th edition 2025
